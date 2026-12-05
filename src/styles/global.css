@@ -2581,3 +2581,129 @@ input[type='checkbox'] {
     padding: 16px;
   }
 }
+
+/* Keep the reconciliation desk compact enough for its findings to remain in
+   the opening reading path. These rules restore the workspace layout that the
+   general site styles establish above, while retaining the editorial colour
+   treatment introduced for this desk. */
+.compare-intro {
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.85fr);
+  gap: 36px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.compare-intro h1 {
+  margin: 8px 0 12px;
+  font:
+    650 clamp(2rem, 3.6vw, 3.4rem) / 1.06 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+
+.compare-intro .lede {
+  font-size: 0.94rem;
+}
+
+.intro-actions {
+  margin-top: 14px;
+}
+
+.lifetime-note {
+  display: block;
+  margin: 10px 0 0;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.reconcile-layout,
+.finding-list {
+  min-width: 0;
+}
+
+.finding-list {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 16px;
+}
+
+.finding-row,
+.finding-row > * {
+  min-width: 0;
+}
+
+.finding-row > span,
+.finding-row strong,
+.finding-row small {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .compare-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 0;
+  }
+
+  .comparison-visual {
+    display: none;
+  }
+
+  .reconcile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Restore compact findings controls after the editorial workspace overrides. */
+.finding-controls {
+  align-items: end;
+  margin: 12px 22px 6px;
+}
+
+.finding-controls > label {
+  display: flex;
+  min-width: 260px;
+}
+
+@media (max-width: 600px) {
+  .finding-controls {
+    margin: 10px 16px 6px;
+  }
+
+  .finding-controls > label {
+    display: grid;
+    min-width: 0;
+  }
+
+  .compare-intro {
+    padding: 6px 0 4px;
+  }
+
+  .compare-intro h1 {
+    font-size: clamp(1.9rem, 7.6vw, 2.65rem);
+    line-height: 1.08;
+  }
+
+  .compare-intro .lede {
+    font-size: 0.82rem;
+  }
+
+  .intro-actions {
+    margin-top: 6px;
+  }
+
+  .lifetime-note {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .finding-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
