@@ -4,7 +4,7 @@ Field Relay is a browser-local desk for a narrow operational question: what chan
 
 ## What it compares
 
-The desk calls the inputs **Baseline** and **Candidate**. Neither is assumed to be correct. It compares literal IDs and selected field values exactly, preserving leading zeroes, quoted values, and multiline cells. Optional outer-whitespace trimming is visible and review-bound; it never converts dates, amounts, or identifiers.
+The desk calls the inputs **Baseline** and **Candidate**. Neither is assumed to be correct. A conservative header suggestion can pair uniquely matching column names and common business-ID aliases, but leaves duplicate or otherwise ambiguous headers blank for the reviewer. Every proposed map remains editable. It compares literal IDs and selected field values exactly, preserving leading zeroes, quoted values, and multiline cells. Optional outer-whitespace trimming is visible and review-bound; it never converts dates, amounts, or identifiers.
 
 A result remains useful because it carries original row numbers and cells on both sides. Missing records, candidate-only records, changed fields, duplicate IDs, and blank IDs are separate findings. Duplicate and blank IDs are ambiguous by design: the desk never selects a winner or offers a proposed replacement for them.
 

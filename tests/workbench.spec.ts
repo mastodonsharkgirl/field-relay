@@ -291,6 +291,23 @@ test('keeps crafted collision findings, browser decisions, and downloaded report
   expect(csv.suggestedFilename()).toBe('field-relay-findings.csv');
 });
 
+test('suggests an editable map after local exports are selected', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('astro-island:not([ssr])').waitFor();
+  await page.getByRole('button', { name: 'Use your files' }).click();
+  await page
+    .getByLabel('Read Baseline export file')
+    .setInputFiles('tests/fixtures/collision-baseline.csv');
+  await page
+    .getByLabel('Read Candidate export file')
+    .setInputFiles('tests/fixtures/collision-candidate.csv');
+  await page.getByRole('button', { name: 'Suggest mapping from headers' }).click();
+  await expect(page.getByLabel('Baseline business ID')).toHaveValue('id');
+  await expect(page.getByLabel('Candidate business ID')).toHaveValue('id');
+  await expect(page.getByLabel('Baseline comparison column 1')).toHaveValue('value');
+  await expect(page.getByLabel('Candidate comparison column 1')).toHaveValue('value');
+});
+
 test('blocks stale simulator evidence export and focuses stacked detail at tablet width', async ({
   page,
 }) => {

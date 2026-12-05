@@ -1033,6 +1033,14 @@ footer {
   gap: 8px;
   margin-top: 20px;
 }
+.mapping-actions {
+  display: grid;
+  justify-items: end;
+  gap: 9px;
+}
+.mapping-actions .secondary {
+  min-height: 36px;
+}
 .field-map-header {
   justify-content: space-between;
   padding: 0 3px;

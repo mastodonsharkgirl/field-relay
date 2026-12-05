@@ -52,6 +52,57 @@ export type ReviewDecision = {
   revision: string;
 };
 
+const normaliseHeader = (header: string) => header.toLocaleLowerCase().replace(/[^a-z0-9]/g, '');
+const identifierAliases = new Set([
+  'id',
+  'orderid',
+  'ordernumber',
+  'purchaseorder',
+  'purchaseordernumber',
+  'ponumber',
+]);
+
+const uniqueHeadersByNormalisedName = (headers: string[]) => {
+  const grouped = new Map<string, string[]>();
+  for (const header of headers) {
+    const name = normaliseHeader(header);
+    grouped.set(name, [...(grouped.get(name) ?? []), header]);
+  }
+  return new Map(
+    [...grouped].flatMap(([name, matches]) => (matches.length === 1 ? [[name, matches[0]]] : [])),
+  );
+};
+
+/**
+ * Suggest a starting map only where each normalized header has one unambiguous
+ * match. Reviewers remain responsible for confirming every proposed mapping.
+ */
+export const suggestMapping = (
+  baselineHeaders: string[],
+  candidateHeaders: string[],
+): ReconciliationMapping => {
+  const baseline = uniqueHeadersByNormalisedName(baselineHeaders);
+  const candidate = uniqueHeadersByNormalisedName(candidateHeaders);
+  const baselineId = [...baseline.entries()].find(([name]) => identifierAliases.has(name));
+  const candidateId = [...candidate.entries()].find(([name]) => identifierAliases.has(name));
+  const canSuggestIds = Boolean(baselineId && candidateId);
+  const fields = [...baseline.entries()].flatMap(([name, baselineHeader]) => {
+    const candidateHeader = candidate.get(name);
+    if (!candidateHeader) return [];
+    if (
+      canSuggestIds &&
+      (baselineHeader === baselineId?.[1] || candidateHeader === candidateId?.[1])
+    )
+      return [];
+    return [{ baseline: baselineHeader, candidate: candidateHeader, label: baselineHeader }];
+  });
+  return {
+    baselineId: canSuggestIds ? baselineId![1] : '',
+    candidateId: canSuggestIds ? candidateId![1] : '',
+    fields,
+  };
+};
+
 export const canAcceptCandidate = (item: ComparisonItem) =>
   item.status === 'changed' && item.baseline.length === 1 && item.candidate.length === 1;
 
