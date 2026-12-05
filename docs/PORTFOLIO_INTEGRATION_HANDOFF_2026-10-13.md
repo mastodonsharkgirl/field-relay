@@ -1,5 +1,7 @@
 # Field Relay: local portfolio integration handoff
 
+Latest state, 15 October 2026: [published interview preview](https://field-relay-saran.pages.dev/labs/field-relay/walkthrough/), repaired source `b6ce889` pushed to `main`, branch/main CI successful, live static assets hash-verified. See [the latest release](integration/DEMO_REPAIR_AND_PREVIEW_2026-10-15.md). Earlier dated checkpoints below remain historical. The local HTTP backend is represented by recorded evidence and is not hosted.
+
 Date: 13 October 2026, Asia/Calcutta.
 
 Status: owner approved the architectural design; the implementation plan is prepared for review and execution-method selection. Mock HTTP implementation remains pending.
@@ -71,3 +73,29 @@ No existing release counts or custom-domain states should be rewritten based on 
 ## Required next handoff evidence
 
 Before promoting the proposed exercise to “built,” retain approved design and plan, implementation source SHA, exact local launch instructions, integration test results with failures/skips visible, sanitized vendor readback, measured retry/admission timelines, independent review findings and their disposition, and updated local boundary documentation. Preserve explicit differences between local verification, committed code, pushed code, CI, preview deployment and a real customer rollout.
+
+## Later checkpoint — 15 October 2026
+
+This section supersedes the design-only state above while preserving that dated record. The cross-language contract, persistent mock supplier, relay state and recovery transport are implemented; their scoped reviews are clear through `2d19281`. Launcher, lifecycle evidence and interview documentation are now present. Focused checks have passed, including response loss, crash recovery, late commit, revocation, safe resume, credential rotation and owned-process cleanup. The aggregate suite, full application QA and final whole-branch review remain pending. See [RELEASE.md](integration/RELEASE.md) for exact overlapping focused counts and limitations.
+
+The user explicitly asked this chat to check Compass before deciding about heavy checks. Compass is now complete and its release receipt confirms its task model was unloaded. The shared queue assigns another already-authorized inference task next, so this work remains at a lightweight checkpoint until its slot is available.
+
+Suggested current wording: “Field Relay compares two CSV exports with row evidence. A separate synthetic local HTTP lab explores approved order delivery, response loss and recovery. Its core has passed scoped review and focused process tests; final whole-system acceptance is pending.” No live customer, Claude integration, cloud architecture, adoption or impact claim follows from this.
+
+The previous numerical total-tenure wording is not a current verified claim and must not be copied forward. Acting and filmmaking count as professional experience overall. Any overall, technical customer-facing, PM or domain tenure needs its own verified nonoverlapping timeline.
+
+Proposed shared-registry note, **not applied**: Field Relay local HTTP implementation checkpoint; core reviewed; launcher/lifecycle checks and interview guide available; final acceptance queued; no publication or custom-domain state change. This chat continues to own only Field Relay, not the shared registry or portfolio sites.
+
+## Verified implementation handoff — 15 October 2026
+
+This later entry supersedes the queued-compute checkpoint above. Compass completion and resource release were verified; the coordinator then admitted Field Relay after the next queued task stopped at its resource preflight. Field Relay completed serial local verification and released its slot. The release receipt is saved with the evidence.
+
+Final reviewed implementation: `10733d171b7cc96189d305cabbb285d22d8f84a7` on `codex/field-relay-mock-http`. Scoped implementation review approved `3813cc0`; independent whole-branch review then found one missing retry-audit explanation. Its repair at `10733d1` passed focused re-review with zero remaining Critical, Important or Minor findings. [Final disposition](integration/RELEASE.md).
+
+At source immediately committed as `478a207`, the integration aggregate passed 90 Node and 27 Python tests; application QA passed type/lint/format, 15 unit tests, the static build and 20 browser tests. Later bounded report/resume fixes passed their focused tests and renewed type/Python/lint checks. The retry-audit change has 64 affected-suite passes plus one walkthrough/report regression. Clean walkthrough and resume at `10733d1` verified the same two supplier orders. An earlier demo at that same source stopped before admission and remains unexplained; the reviewer accepted it as a documented local limitation, not an identified source defect. These are qualified observations at different commits, not a fabricated single final-run total. [Evidence and exact provenance](evidence/2026-10-15-mock-http/README.md).
+
+Suggested portfolio wording: “Field Relay compares two CSV exports and shows the source rows behind each difference. I extended it with a separate, AI-assisted local HTTP experiment using fictional orders to test exact approval, response loss, duplicate prevention and verified recovery after process restarts. The saved tests and walkthrough show the local behavior; this is not a customer deployment or a live Claude integration.”
+
+For interview explanation, use the [guide](integration/INTERVIEW_GUIDE.md): a hypothetical supply-chain coordinator encounters mismatched exports and an uncertain order submission. Keep the hypothetical label and AI assistance explicit. The project supports a discussion of business problem framing, typed integration contracts, evaluation criteria, human approval, failure handling and technical communication. It establishes no customer outcomes, production architecture experience or numerical tenure total.
+
+Proposed current `domains.yaml` note, **not applied**: separate synthetic HTTP lab locally implemented and verified; source and review disposition in this repository; browser reconciliation interface unchanged; interview guide and measured local reports available; branch not pushed or deployed by this work; no change to custom-domain-live counts. A future authorized maintainer can apply that note without changing the existing site identity or launch state.

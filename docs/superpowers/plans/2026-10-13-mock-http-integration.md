@@ -8,7 +8,9 @@
 
 **Tech Stack:** Node 24.11.0, native TypeScript stripping, experimental `node:sqlite`, Python 3.14 standard library, SQLite, Node test runner, Python unittest, existing npm/Astro QA.
 
-**Spec:** [Approved integration design](../specs/2026-10-13-mock-http-integration-design.md). Owner approved the written spec with “go ahead, use @Superpowers” on 13 October 2026. This implementation plan remains pending owner review and execution-method selection.
+**Spec:** [Approved integration design](../specs/2026-10-13-mock-http-integration-design.md). Owner approved the written spec with “go ahead, use @Superpowers” and subsequently explicitly approved the Field Relay plan. Execution began with sequential subagents and scoped reviews, then continued inline after an unavailable implementer, preserving the review gates.
+
+**Final local disposition, 15 October 2026:** Tasks 1–6 are implemented, verified and reviewed, with source-specific evidence and known limits in the [release record](../../integration/RELEASE.md). Full aggregate/application gates passed at `478a207`; subsequent bounded changes have focused verification, clean walkthrough/resume evidence and final independent review through `10733d1`. One unexplained failed demo remains preserved beside the successful repeat. The original task checklist below is retained as the original acceptance contract; it is not retroactively marked as a perfect test-first execution history. The execution ledger and review record describe deviations and evidence accurately. No push or deployment was performed.
 
 ## Global Constraints
 
