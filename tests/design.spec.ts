@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
 
+test('keeps the pale unresolved summary segment readable', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('astro-island:not([ssr])').waitFor();
+  await expect(page.locator('.result-strip > div').last().locator('span')).toHaveCSS(
+    'color',
+    'rgb(41, 66, 58)',
+  );
+});
+
 test('changing motion preference preserves the active review and stops movement', async ({
   page,
 }) => {

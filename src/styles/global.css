@@ -2330,6 +2330,9 @@ input[type='checkbox'] {
   color: #cfe2d3;
   font-size: 0.72rem;
 }
+.result-strip div:last-child span {
+  color: #29423a;
+}
 .result-strip strong {
   font:
     600 1.55rem/1 Georgia,
