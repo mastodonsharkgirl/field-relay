@@ -311,9 +311,9 @@ function ReconciliationDesk() {
           <p className="eyebrow">
             <span className="status-dot" /> COMPARE TWO FILES
           </p>
-          <h1>Find what changed.</h1>
+          <h1>Reconcile two exports.</h1>
           <p className="lede">
-            Compare two CSV files and check which rows changed or went missing.
+            Start with the file you trust, then compare the latest export. Check missing orders, duplicate IDs and changed values before handing anything over.
           </p>
           <div className="intro-actions">
             <button
@@ -322,10 +322,10 @@ function ReconciliationDesk() {
                 fictionalExample ? 'Reload fictional example' : 'Try a fictional order handoff'
               }
             >
-              {fictionalExample ? 'Reload example' : 'Try an example'}
+              {fictionalExample ? 'Reset sample files' : 'Open sample order exports'}
             </button>
             <button className="secondary" onClick={loadOwnFiles}>
-              Use your files
+              Compare my CSV files
             </button>
             {!setupOpen && (
               <button
@@ -370,7 +370,7 @@ function ReconciliationDesk() {
               <i />
             </div>
           </div>
-          <p>See the differences between these files.</p>
+          <p>Match the IDs first, then review the values. Neither file is modified.</p>
         </div>
       </section>
       {setupOpen && (
@@ -568,7 +568,7 @@ function ReconciliationDesk() {
           <section className="panel findings-panel">
             <div className="panel-heading">
               <div>
-                <h2>Review the differences.</h2>
+                <h2>Review exceptions</h2>
                 <p className="source-state result-state">
                   {fictionalExample
                     ? 'Fictional example data loaded'
@@ -878,7 +878,7 @@ function ReconciliationDesk() {
                       />
                     </svg>
                     <p className="eyebrow">INSPECTION</p>
-                    <h3>Select a finding.</h3>
+                    <h3>Choose an exception to investigate</h3>
                     <p>Pick a row to see both versions and decide what needs checking.</p>
                   </>
                 )}
