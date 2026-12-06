@@ -7,6 +7,7 @@ import {
   buildReviewPack,
   compareExports,
   safeReconciliationCsv,
+  suggestMapping,
   validReviewDecisions,
   type ComparisonItem,
   type ComparisonStatus,
@@ -162,6 +163,9 @@ function ReconciliationDesk() {
         current === index ? { ...field, ...change } : field,
       ),
     });
+  const applySuggestedMapping = () => {
+    setMapping(suggestMapping(baselineHeaders, candidateHeaders));
+  };
   const loadOwnFiles = () => {
     setBaseline('');
     setCandidate('');
@@ -428,18 +432,30 @@ function ReconciliationDesk() {
                 <p className="eyebrow">MATCH THE COLUMNS</p>
                 <h2>Choose which columns to compare.</h2>
               </div>
-              <label className="toggle">
-                <input
-                  type="checkbox"
-                  checked={trimOuterWhitespace}
-                  onChange={(event) => setTrimOuterWhitespace(event.target.checked)}
-                />
-                Trim outer whitespace while comparing
-              </label>
+              <div className="mapping-actions">
+                <button
+                  className="secondary"
+                  type="button"
+                  onClick={applySuggestedMapping}
+                  disabled={!baselineHeaders.length || !candidateHeaders.length}
+                >
+                  Suggest mapping from headers
+                </button>
+                <label className="toggle">
+                  <input
+                    type="checkbox"
+                    checked={trimOuterWhitespace}
+                    onChange={(event) => setTrimOuterWhitespace(event.target.checked)}
+                  />
+                  Trim outer whitespace while comparing
+                </label>
+              </div>
             </div>
             <p className="plain-help">
-              IDs and values compare exactly by default. Trimming is visible here and can make
-              formerly distinct IDs collide; amounts, dates, and leading zeroes are never converted.
+              Header suggestions require a unique normalized match and leave ambiguous columns
+              blank. Review every suggestion. IDs and values compare exactly by default. Trimming is
+              visible here and can make formerly distinct IDs collide; amounts, dates, and leading
+              zeroes are never converted.
             </p>
             <div className="mapping-grid comparison-map">
               <label>

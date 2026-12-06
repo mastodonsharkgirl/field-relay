@@ -6,7 +6,7 @@ Those memory-only and no-delivery limits describe the browser product. A separat
 
 ## Primary workflow
 
-Load or paste two CSV exports, explicitly map a business ID and fields on each side, then inspect exact results: unchanged records, changed values, records found only on one side, duplicate IDs, and blank IDs. IDs remain text, so `0007` and `7` are distinct. Quoted, multiline CSV cells retain their source row and cells. The comparison is blocked for malformed CSV, duplicate headers, header-only input, width mismatches, missing mappings, or no mapped comparison fields.
+Load or paste two CSV exports, use an optional conservative header suggestion, then explicitly confirm a business ID and fields on each side. Suggestions only pair uniquely matching normalized headers or common identifier aliases and deliberately leave ambiguity for human review. Inspect exact results: unchanged records, changed values, records found only on one side, duplicate IDs, and blank IDs. IDs remain text, so `0007` and `7` are distinct. Quoted, multiline CSV cells retain their source row and cells. The comparison is blocked for malformed CSV, duplicate headers, header-only input, width mismatches, missing mappings, or no mapped comparison fields.
 
 Every finding has baseline and candidate row evidence. Reviewers can record a local hold or expected difference on any finding. A candidate-current proposal is available only for a one-to-one changed record with evidence on both sides; duplicate, blank, and missing-side findings never receive an automatic resolution. Editing either input, a mapping, comparison field, or whitespace-normalisation choice clears review decisions in this memory-only tab.
 

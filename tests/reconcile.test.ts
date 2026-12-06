@@ -3,6 +3,7 @@ import {
   buildReviewPack,
   compareExports,
   safeReconciliationCsv,
+  suggestMapping,
   validReviewDecisions,
 } from '../src/lib/reconcile';
 
@@ -37,6 +38,35 @@ const mapping = {
 };
 
 describe('export reconciliation', () => {
+  test('suggests a conservative editable map for equivalent headers and common identifier aliases', () => {
+    expect(
+      suggestMapping(
+        ['Purchase order', 'SKU', 'Quantity', 'Supplier reference', 'Internal note'],
+        ['PO number', 'sku', 'quantity', 'Supplier reference', 'Candidate-only'],
+      ),
+    ).toEqual({
+      baselineId: 'Purchase order',
+      candidateId: 'PO number',
+      fields: [
+        { baseline: 'SKU', candidate: 'sku', label: 'SKU' },
+        { baseline: 'Quantity', candidate: 'quantity', label: 'Quantity' },
+        {
+          baseline: 'Supplier reference',
+          candidate: 'Supplier reference',
+          label: 'Supplier reference',
+        },
+      ],
+    });
+  });
+
+  test('does not select ambiguous duplicate normalized headers as an identifier or comparison field', () => {
+    expect(suggestMapping(['Order ID', 'order-id', 'Quantity'], ['Order ID', 'Quantity'])).toEqual({
+      baselineId: '',
+      candidateId: '',
+      fields: [{ baseline: 'Quantity', candidate: 'Quantity', label: 'Quantity' }],
+    });
+  });
+
   test('keeps literal identifiers and classifies mapped source evidence', () => {
     const report = compareExports({ baseline, candidate, mapping, trimOuterWhitespace: false });
     expect(report.blocked).toEqual([]);
